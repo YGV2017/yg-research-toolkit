@@ -1,0 +1,22 @@
+[
+  {
+    "name": "ghz_state_3",
+    "description": "Creates a 3-qubit GHZ state from |000>",
+    "code": "gate ghz_state_3 q0, q1, q2 {\n  h q0;\n  cx q0, q1;\n  cx q0, q2;\n}",
+    "num_inputs": 3,
+    "num_outputs": 3,
+    "control_input": null,
+    "parameters": 0,
+    "size": 3
+  },
+  {
+    "name": "ghz_state_4",
+    "description": "Creates a 4-qubit GHZ state from |0000>",
+    "code": "gate ghz_state_4 q0, q1, q2, q3 {\n  h q0;\n  cx q0, q1;\n  cx q0, q2;\n  cx q0, q3;\n}",
+    "num_inputs": 4,
+    "num_outputs": 4,
+    "control_input": null,
+    "parameters": 0,
+    "size": 4
+  }
+]

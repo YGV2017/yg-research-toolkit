@@ -1,0 +1,12 @@
+[
+  {
+    "name": "fredkin_3",
+    "description": "Fredkin gate (controlled-SWAP).",
+    "code": "gate fredkin_3 c, t1, t2 {\n  cx t1, t2;\n  ccx c, t1, t2;\n  cx t1, t2;\n}",
+    "num_inputs": 3,
+    "num_outputs": 3,
+    "control_input": ["c"],
+    "parameters": 0,
+    "size": 3
+  }
+]

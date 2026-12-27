@@ -1,0 +1,22 @@
+[
+  {
+    "name": "deutsch_jozsa_constant_oracle_2_1",
+    "description": "Constant oracle for Deutsch-Jozsa (2 input qubits, 1 output qubit). Returns 0.",
+    "code": "gate deutsch_jozsa_constant_oracle_2_1 q0, q1, yout {\n  }",
+    "num_inputs": 3,
+    "num_outputs": 3,
+    "control_input": null,
+    "parameters": 0,
+    "size": 3
+  },
+  {
+    "name": "deutsch_jozsa_balanced_oracle_2_1",
+    "description": "Balanced oracle for Deutsch-Jozsa (2 input qubits, 1 output qubit).",
+    "code": "gate deutsch_jozsa_balanced_oracle_2_1 q0, q1, yout {\n  cx q0, yout;\n  cx q1, yout;\n}",
+    "num_inputs": 3,
+    "num_outputs": 3,
+    "control_input": null,
+    "parameters": 0,
+    "size": 3
+  }
+]

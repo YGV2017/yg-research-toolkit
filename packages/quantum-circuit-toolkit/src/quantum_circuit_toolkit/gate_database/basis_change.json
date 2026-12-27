@@ -1,0 +1,22 @@
+[
+  {
+    "name": "change_basis_y_1",
+    "description": "Changes basis from Z to Y.",
+    "code": "gate change_basis_y_1 q {\n  s q;\n  h q;\n}",
+    "num_inputs": 1,
+    "num_outputs": 1,
+    "control_input": null,
+    "parameters": 0,
+    "size": 1
+  },
+  {
+    "name": "change_basis_x_1",
+    "description": "Changes basis from Z to X.",
+    "code": "gate change_basis_x_1 q {\n  h q;\n}",
+    "num_inputs": 1,
+    "num_outputs": 1,
+    "control_input": null,
+    "parameters": 0,
+    "size": 1
+  }
+]

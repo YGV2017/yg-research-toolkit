@@ -1,0 +1,22 @@
+[
+  {
+    "name": "bit_flip_encoder_3",
+    "description": "3-qubit bit-flip code encoder.",
+    "code": "gate bit_flip_encoder_3 q_in, q_anc1, q_anc2 {\n  cx q_in, q_anc1;\n  cx q_in, q_anc2;\n}",
+    "num_inputs": 3,
+    "num_outputs": 3,
+    "control_input": null,
+    "parameters": 0,
+    "size": 3
+  },
+  {
+    "name": "bit_flip_decoder_3",
+    "description": "3-qubit bit-flip code decoder.",
+    "code": "gate bit_flip_decoder_3 q_in, q_anc1, q_anc2 {\n  cx q_in, q_anc1;\n  cx q_in, q_anc2;\n  ccx q_anc1, q_anc2, q_in;\n}",
+    "num_inputs": 3,
+    "num_outputs": 3,
+    "control_input": null,
+    "parameters": 0,
+    "size": 3
+  }
+]

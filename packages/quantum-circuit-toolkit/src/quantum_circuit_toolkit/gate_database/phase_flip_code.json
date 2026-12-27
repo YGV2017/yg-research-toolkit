@@ -1,0 +1,22 @@
+[
+  {
+    "name": "phase_flip_encode_3",
+    "description": "3-qubit phase-flip code encoder.",
+    "code": "gate phase_flip_encode_3 q_in, q_anc1, q_anc2 {\n  h q_in;\n  h q_anc1;\n  h q_anc2;\n  cx q_in, q_anc1;\n  cx q_in, q_anc2;\n  h q_in;\n  h q_anc1;\n  h q_anc2;\n}",
+    "num_inputs": 3,
+    "num_outputs": 3,
+    "control_input": null,
+    "parameters": 0,
+    "size": 3
+  },
+  {
+    "name": "phase_flip_decode_3",
+    "description": "3-qubit phase-flip code decoder.",
+    "code": "gate phase_flip_decode_3 q_in, q_anc1, q_anc2 {\n  h q_in;\n  h q_anc1;\n  h q_anc2;\n  cx q_in, q_anc1;\n  cx q_in, q_anc2;\n  ccx q_anc1, q_anc2, q_in;\n  h q_in;\n  h q_anc1;\n  h q_anc2;\n}",
+    "num_inputs": 3,
+    "num_outputs": 3,
+    "control_input": null,
+    "parameters": 0,
+    "size": 3
+  }
+]

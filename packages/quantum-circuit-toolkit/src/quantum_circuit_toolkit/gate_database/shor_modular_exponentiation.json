@@ -1,0 +1,12 @@
+[
+  {
+    "name": "shor_c_7mod15",
+    "description": "Controlled multiplication by 7 mod 15 for Shor's algorithm.",
+    "code": "gate c_7mod15 c, a0, a1, a2, a3 {\n  ctrl @ cx c, a1, a0;\n  ctrl @ cx c, a3, a0;\n  ctrl @ cx c, a2, a1;\n  ctrl @ cx c, a3, a1;\n  ctrl @ cx c, a0, a2;\n  ctrl @ cx c, a1, a2;\n  ctrl @ cx c, a1, a3;\n  ctrl @ cx c, a2, a3;\n  ctrl @ cx c, a3, a1;\n  ctrl @ cx c, a0, a1;\n  ctrl @ cx c, a2, a0;\n  ctrl @ cx c, a3, a0;\n\n}",
+    "num_inputs": 5,
+    "num_outputs": 5,
+    "control_input": ["c"],
+    "parameters": 0,
+    "size": 5
+  }
+]

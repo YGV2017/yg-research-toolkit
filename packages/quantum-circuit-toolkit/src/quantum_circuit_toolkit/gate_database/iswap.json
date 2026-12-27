@@ -1,0 +1,12 @@
+[
+  {
+    "name": "iswap_2",
+    "description": "iSWAP gate. It swaps the two qubits and applies a phase of i to the |01> and |10> states.",
+    "code": "gate iswap_2 q0, q1 {\n  s q0;\n  s q1;\n  h q0;\n  cx q0, q1;\n  cx q1, q0;\n  h q1;\n}",
+    "num_inputs": 2,
+    "num_outputs": 2,
+    "control_input": null,
+    "parameters": 0,
+    "size": 2
+  }
+]

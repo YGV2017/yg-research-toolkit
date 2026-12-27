@@ -1,0 +1,12 @@
+[
+  {
+    "name": "phase_estimation_2_1",
+    "description": "2-qubit phase estimation with 1 estimation qubit.",
+    "code": "gate phase_estimation_2_1 est, psi {\n  h est;\n  ctrl @ U(0, 0, 2*pi*0.5) est, psi;\n  h est;\n}",
+    "num_inputs": 2,
+    "num_outputs": 2,
+    "control_input": ["est"],
+    "parameters": 0,
+    "size": 2
+  }
+]

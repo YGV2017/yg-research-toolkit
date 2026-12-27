@@ -1,0 +1,12 @@
+[
+  {
+    "name": "quantum_teleportation_3",
+    "description": "Teleports the state of one qubit to another using a Bell pair.",
+    "code": "gate quantum_teleportation_3 q_psi, q_alice, q_bob {\n  h q_alice;\n  cx q_alice, q_bob;\n  cx q_psi, q_alice;\n  h q_psi;\n  cz q_psi, q_bob;\n  cx q_alice, q_bob;\n}",
+    "num_inputs": 3,
+    "num_outputs": 3,
+    "control_input": null,
+    "parameters": 0,
+    "size": 3
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "name": "qft_1",
+    "description": "1-qubit Quantum Fourier Transform",
+    "code": "gate qft_1 q0 {\n  h q0;\n}",
+    "num_inputs": 1,
+    "num_outputs": 1,
+    "control_input": null,
+    "parameters": 0,
+    "size": 1
+  },
+  {
+    "name": "qft_2",
+    "description": "2-qubit Quantum Fourier Transform",
+    "code": "gate qft_2 q0, q1 {\n  h q0;\n  ctrl @ p(pi/2) q1, q0;\n  h q1;\n  swap q0, q1;\n}",
+    "num_inputs": 2,
+    "num_outputs": 2,
+    "control_input": null,
+    "parameters": 0,
+    "size": 2
+  },
+  {
+    "name": "qft_3",
+    "description": "3-qubit Quantum Fourier Transform",
+    "code": "gate qft_3 q0, q1, q2 {\n  h q0;\n  ctrl @ p(pi/2) q1, q0;\n  ctrl @ p(pi/4) q2, q0;\n  h q1;\n  ctrl @ p(pi/2) q2, q1;\n  h q2;\n  swap q0, q2;\n}",
+    "num_inputs": 3,
+    "num_outputs": 3,
+    "control_input": null,
+    "parameters": 0,
+    "size": 3
+  }
+]

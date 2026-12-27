@@ -1,0 +1,43 @@
+[
+  {
+    "name": "grover_oracle_2_marked_11",
+    "description": "Grover oracle for 2 qubits, marking state |11>.",
+    "code": "gate grover_oracle_2_marked_11 q0, q1 {\n  cz q0, q1;\n}",
+    "num_inputs": 2,
+    "num_outputs": 2,
+    "control_input": ["q0"],
+    "parameters": 0,
+    "size": 2
+
+  },
+  {
+    "name": "grover_diffusion_2",
+    "description": "Grover diffusion operator for 2 qubits.",
+    "code": "gate grover_diffusion_2 q0, q1 {\n  h q0;\n  h q1;\n  x q0;\n  x q1;\n  cz q0, q1;\n  x q0;\n  x q1;\n  h q0;\n  h q1;\n}",
+    "num_inputs": 2,
+    "num_outputs": 2,
+    "control_input": null,
+    "parameters": 0,
+    "size": 2
+  },
+  {
+    "name": "grover_oracle_3_marked_111",
+    "description": "Grover oracle for 3 qubits, marking state |111>.",
+    "code": "gate grover_oracle_3_marked_111 q0, q1, q2 {\n  ccx q0, q1, q2;\n}",
+    "num_inputs": 3,
+    "num_outputs": 3,
+    "control_input": ["q0", "q1"],
+    "parameters": 0,
+    "size": 3
+  },
+  {
+    "name": "grover_diffusion_3",
+    "description": "Grover diffusion operator for 3 qubits.",
+    "code": "gate grover_diffusion_3 q0, q1, q2 {\n  h q0;\n  h q1;\n  h q2;\n  x q0;\n  x q1;\n  x q2;\n  ccx q0, q1, q2;\n  x q0;\n  x q1;\n  x q2;\n  h q0;\n  h q1;\n  h q2;\n}",
+    "num_inputs": 3,
+    "num_outputs": 3,
+    "control_input": null,
+    "parameters": 0,
+    "size": 3
+  }
+]

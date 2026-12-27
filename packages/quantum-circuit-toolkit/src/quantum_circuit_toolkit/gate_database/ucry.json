@@ -1,0 +1,12 @@
+[
+  {
+    "name": "ucry_2",
+    "description": "Uniformly controlled Y-rotation.",
+    "code": "gate ucry_2(zavit) c, ta {\n  ry(zavit/2) ta;\n  cx c, ta;\n  ry(-zavit/2) ta;\n  cx c, ta;\n}",
+    "num_inputs": 2,
+    "num_outputs": 2,
+    "control_input": ["c"],
+    "parameters": 1,
+    "size": 2
+  }
+]

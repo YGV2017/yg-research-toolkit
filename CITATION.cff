@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Research Software Toolkit"
+abstract: "Experimental research-code packages: ML evaluation auditing and paired statistics, Windows CPU topology/P-core selection, TLE dataset splitting and causal horizon selection, and seeded OpenQASM 3 circuit generation from a gate database. Released as-is under MIT with no support or maintenance."
+authors:
+  - family-names: "Gvili"
+    given-names: "Yoav"
+version: "0.1.0"
+date-released: "2026-12-27"
+license: "MIT"
+keywords:
+  - machine-learning evaluation
+  - paired statistics
+  - windows cpu topology
+  - satellite tle datasets
+  - openqasm
+  - qiskit

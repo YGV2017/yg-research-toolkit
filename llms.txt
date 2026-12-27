@@ -1,0 +1,41 @@
+# Research Software Toolkit — machine-readable index
+
+> Experimental research code by Yoav Gvili (MIT, as-is, no support — see
+> AGENTS.md and each package README). One monorepo, four independent Python
+> packages (Python >=3.12), each under packages/ with its own pyproject.toml,
+> README (install/examples/limitations) and tests/.
+
+## Packages and entry points
+
+### ml-evaluation-toolkit (import: ml_evaluation_toolkit)
+- calculate_predictions(stream, classes, expected_targets, expected_indices, definitions, scratch) -> report dict with metrics + validation details. Streams prediction CSVs (y_true, y_pred, prob_class_N, optional row_index); validates schema, IDs/order, probability bounds and row sums.
+- metric_definitions() -> versioned metric conventions (ECE fixed bins, unscaled Brier, full-label-universe macro F1).
+- ml_evaluation_toolkit.research_statistics: effect_summary, mean_interval (BCa bootstrap), sign_flip_mean, signed_rank, spearman_permutation, friedman_permutation, mcnemar_exact, adjust_pvalues (holm|by). Require independent matched units.
+- ml_evaluation_toolkit.exact_matching: canonical/digest (record identity hash), semantic_key, unique_index, compare, summarize.
+- ml_evaluation_toolkit.experiment_progress: dataset_fingerprint, Stage4DatasetProgress (atomic JSON completion cache).
+- Deps: numpy, pandas, scipy, scikit-learn. Tests: packages/ml-evaluation-toolkit/tests/
+
+### windows-cpu-topology (import: windows_cpu_topology)
+- windows_topology(workers) -> dict(records, allowed_affinity, slots, ...) via GetSystemCpuSetInformation; raises off-Windows or on homogeneous CPUs.
+- parse_cpu_sets(bytes) -> list[dict]; select_performance_cpus(records, allowed, workers) -> one logical CPU per distinct highest-EfficiencyClass physical core (group 0).
+- Deps: psutil. Tests: packages/windows-cpu-topology/tests/
+
+### tle-dataset-toolkit (import: tle_dataset_toolkit)
+- split_dataset(TensorDataset, DataConfig, seed) -> (subsets, manifest): splits by whole NORAD ids (first column of 4th tensor); NOT chronological.
+- last_input_target_indices(epochs, row_ids, horizon_days): last observed target within horizon (causal target selection).
+- tle_index.find_latest_tle_before / find_tle_closest_epoch; tle_processor.TLEProcessor grouping.
+- dataset_package_v6.read_dataset_record / record_built_dataset: sidecar settings + SHA-256 verification. config_v6.ConfigV6/DataConfig (pydantic, JSON round-trip).
+- Deps: torch, pandas, numpy, pydantic, tqdm. No datasets included. Tests: packages/tle-dataset-toolkit/tests/
+
+### quantum-circuit-toolkit (import: quantum_circuit_toolkit)
+- ConfigQuantumCircuitGenerator (pydantic, seeded), QuantumFunctionDB (34 JSON gate/algorithm definitions shipped as package data), QuantumCircuitGeneratorV1.generate_circuits() -> OpenQASM 3 files + config JSON.
+- quantum_circuit_validator.QuantumCircuitValidator().validate(path) -> bool (Qiskit parse only; syntactic, not semantic).
+- Deps: qiskit, qiskit-qasm3-import, pydantic. Tests: packages/quantum-circuit-toolkit/tests/
+
+## Common commands
+- Install one package: pip install ./packages/<name>
+- Test one package: (cd packages/<name> && python -m pytest -q)
+
+## Pointers
+- Human docs: README.md (root) and packages/*/README.md
+- Agent/contributor rules: AGENTS.md

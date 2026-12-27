@@ -1,0 +1,12 @@
+[
+  {
+    "name": "parity_check_4",
+    "description": "4-qubit parity check.",
+    "code": "gate parity_check_4 d0, d1, d2, d3, a {\n  cx d0, a;\n  cx d1, a;\n  cx d2, a;\n  cx d3, a;\n}",
+    "num_inputs": 5,
+    "num_outputs": 5,
+    "control_input": null,
+    "parameters": 0,
+    "size": 5
+  }
+]

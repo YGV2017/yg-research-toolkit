@@ -1,0 +1,12 @@
+[
+  {
+    "name": "swap_2",
+    "description": "Swaps the states of two qubits.",
+    "code": "gate swap_2 q0, q1 {\n  cx q0, q1;\n  cx q1, q0;\n  cx q0, q1;\n}",
+    "num_inputs": 2,
+    "num_outputs": 2,
+    "control_input": null,
+    "parameters": 0,
+    "size": 2
+  }
+]

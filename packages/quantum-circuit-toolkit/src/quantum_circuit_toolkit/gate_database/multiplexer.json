@@ -1,0 +1,12 @@
+[
+  {
+    "name": "multiplexer_2_1_x",
+    "description": "2-to-1 multiplexer for X gate.",
+    "code": "gate multiplexer_2_1_x c, t0, t1 {\n  ctrl @ x c, t0;\n  negctrl @ x c, t1;\n}",
+    "num_inputs": 3,
+    "num_outputs": 3,
+    "control_input": ["c"],
+    "parameters": 0,
+    "size": 3
+  }
+]
