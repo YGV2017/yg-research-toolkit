@@ -1,0 +1,32 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13"]
+        package:
+          - ml-evaluation-toolkit
+          - windows-cpu-topology
+          - tle-dataset-toolkit
+          - quantum-circuit-toolkit
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Install CPU torch (tle only)
+        if: matrix.package == 'tle-dataset-toolkit'
+        run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - name: Install package with test extras
+        run: pip install "./packages/${{ matrix.package }}[test]"
+      - name: Run tests
+        working-directory: packages/${{ matrix.package }}
+        run: python -m pytest -q
